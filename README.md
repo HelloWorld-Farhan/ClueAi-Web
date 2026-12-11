@@ -19,7 +19,7 @@ Faithfully built using the exact design foundations of **`code.html`** and **`co
      - Card 5 (Apex Center): Floating Clue AI Pill Dock with live status
      - Card 6: Smart Screen OCR Snipping
      - Card 7: Local SQLite Session Logs & PDF Export
-     - Card 8: Dual-Stage Silent Updater (v5.9.9)
+     - Card 8: Dual-Stage Silent Updater (v6.0.0)
      - Card 9: Multi-Inbox Cloud Sync via Google Apps Script
    - Hero typography: **"Say it big"** with CTA pills.
    - Recognition & Awards box with 4 circular monochrome badges (`.award-badge`): **BEST UI**, **BEST UX**, **STEALTH INVISIBILITY PASSED**, **SPECIAL KUDOS**.
