@@ -4,7 +4,7 @@
  * Single source of truth for versioning, creator details, and download assets.
  */
 
-export const APP_VERSION = '6.0.1';
+export const APP_VERSION = '6.0.2';
 export const APP_VERSION_TAG = `v${APP_VERSION}`;
 
 export const GOOGLE_SCRIPT_URL =
