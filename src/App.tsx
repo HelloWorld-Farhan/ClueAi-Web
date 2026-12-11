@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useSpring, AnimatePresence, MotionConfig } from 'framer-motion';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from './components/Navbar';
 import { ArcHorizonShowcase } from './components/ArcHorizonShowcase';
@@ -71,6 +71,7 @@ export function App() {
   }, []);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-black text-white flex flex-col justify-between selection:bg-neutral-800 selection:text-white font-sans overflow-x-hidden relative">
       {/* Modern High-End Top Scroll Indicator Line */}
       <motion.div
@@ -218,6 +219,7 @@ export function App() {
         }}
       />
     </div>
+    </MotionConfig>
   );
 }
 

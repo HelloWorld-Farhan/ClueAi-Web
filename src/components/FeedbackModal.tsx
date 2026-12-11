@@ -13,15 +13,12 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { APP_VERSION } from '../config/version';
+import { APP_VERSION, GOOGLE_SCRIPT_URL } from '../config/version';
 
 interface FeedbackModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-const GOOGLE_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbyWqhztb7GbVlghFBJeusoJ-YcYx-9WPsADg9JbUXTOY-QKTpjR1ivKNyJP3iJ3wzpgKw/exec';
 
 export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose }) => {
   // Star rating starts at 0 by default (strictly requested)
@@ -265,17 +262,18 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({ isOpen, onClose })
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/85 backdrop-blur-md"
+            className="fixed inset-0 bg-black/80 backdrop-blur-md"
           />
 
           {/* Modal Container: Modern Horizontal Studio Layout */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 24 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 20 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, scale: 0.95, y: 14, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, scale: 0.96, y: 12, filter: 'blur(8px)' }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            style={{ willChange: 'transform, opacity, filter' }}
             className="relative w-full max-w-4xl lg:max-w-5xl bg-[#0d0d0d] border border-neutral-800 rounded-2xl md:rounded-3xl p-5 sm:p-7 md:p-8 shadow-[0_25px_80px_rgba(0,0,0,0.95),0_0_50px_rgba(0,232,93,0.15)] text-white z-10 max-h-[92vh] overflow-y-auto my-auto"
           >
           {/* Header Row */}

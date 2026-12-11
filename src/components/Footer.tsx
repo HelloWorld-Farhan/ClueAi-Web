@@ -47,7 +47,7 @@ export function Footer({ onOpenFeedback, onSelectFeature, onOpenLegal }: FooterP
         <a className="pill-link" href="#" onClick={(e) => { e.preventDefault(); onOpenFeedback(); }}>
           Feedback
         </a>
-        <a className="pill-link" href="https://github.com/HelloWorld-Farhan/ClueAi/releases.atom" target="_blank" rel="noopener noreferrer">
+        <a className="pill-link" href={CREATOR.releasesAtom} target="_blank" rel="noopener noreferrer">
           RSS
         </a>
       </nav>

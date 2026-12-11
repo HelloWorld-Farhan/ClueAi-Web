@@ -33,29 +33,30 @@ export function FeatureModal({ featureKey, onClose, onGoToDownload }: FeatureMod
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [featureKey, onClose]);
 
-  if (!featureKey) return null;
-
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[125] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        {/* Backdrop */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="absolute inset-0 bg-black/85 backdrop-blur-md"
-        />
+      {featureKey && (
+        <div className="fixed inset-0 z-[125] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            onClick={onClose}
+            className="absolute inset-0 bg-black/80 backdrop-blur-md"
+          />
 
-        {/* Modal Box */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 16 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.94, y: 16 }}
-          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-full max-w-xl bg-[#0e0e11] border border-neutral-800 rounded-2xl p-4 sm:p-7 shadow-[0_20px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(0,232,93,0.15)] max-h-[90vh] overflow-y-auto my-auto"
-          onClick={(e) => e.stopPropagation()}
-        >
+          {/* Modal Box */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 12, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, scale: 0.96, y: 10, filter: 'blur(8px)' }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            style={{ willChange: 'transform, opacity, filter' }}
+            className="relative z-10 w-full max-w-xl bg-[#0e0e11] border border-neutral-800 rounded-2xl p-4 sm:p-7 shadow-[0_20px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(0,232,93,0.15)] max-h-[90vh] overflow-y-auto my-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
           {/* Top Emerald Glow */}
           <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-36 bg-[#00E85D]/15 blur-3xl pointer-events-none rounded-full" />
 
@@ -283,6 +284,7 @@ export function FeatureModal({ featureKey, onClose, onGoToDownload }: FeatureMod
           </div>
         </motion.div>
       </div>
+      )}
     </AnimatePresence>
   );
 }

@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 /**
  * Central Configuration for Clue AI Web
  * Single source of truth for versioning, creator details, and download assets.
@@ -6,11 +7,16 @@
 export const APP_VERSION = '5.9.9';
 export const APP_VERSION_TAG = `v${APP_VERSION}`;
 
+export const GOOGLE_SCRIPT_URL =
+  import.meta.env.VITE_GOOGLE_SCRIPT_URL ||
+  'https://script.google.com/macros/s/AKfycbyWqhztb7GbVlghFBJeusoJ-YcYx-9WPsADg9JbUXTOY-QKTpjR1ivKNyJP3iJ3wzpgKw/exec';
+
 export const CREATOR = {
   name: 'Farhan Khalid',
   github: 'https://github.com/HelloWorld-Farhan',
   repo: 'https://github.com/HelloWorld-Farhan/ClueAi-Web',
   desktopRepo: 'https://github.com/HelloWorld-Farhan/ClueAi',
+  releasesAtom: 'https://github.com/HelloWorld-Farhan/ClueAi/releases.atom',
   website: 'https://farhan-khalid-portfolio.vercel.app/',
   supportEmail: 'farhankhalid17968@gmail.com',
 };
